@@ -20,6 +20,7 @@
 
 #define _POSIX_C_SOURCE 200809L
 
+#include <stdio.h>
 #include <string.h>
 #include <stdlib.h>
 
@@ -80,9 +81,25 @@ static void draw_frame(void)
 
 int main(void)
 {
+    SCREEN *scr;
     int ch;
 
-    initscr();
+    /*
+     * Geef de voorkeur aan de eigen terminfo-entry "cardputer" (die
+     * de REP- en ACS-escapes vermijdt die de CLI-terminal van de
+     * Cardputer niet begrijpt).  Is die entry niet te vinden (bijv.
+     * bij lokaal testen op de uConsole), val dan terug op $TERM.
+     * Zo rendert het kader goed ongeacht hoe het programma gestart
+     * wordt.
+     */
+    scr = newterm("cardputer", stdout, stdin);
+    if (scr == NULL)
+        scr = newterm(NULL, stdout, stdin);
+    if (scr == NULL) {
+        fprintf(stderr, "huisstijl: kan de terminal niet initialiseren.\n");
+        return EXIT_FAILURE;
+    }
+
     cbreak();
     noecho();
     keypad(stdscr, TRUE);

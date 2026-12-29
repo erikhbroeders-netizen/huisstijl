@@ -7,12 +7,13 @@ onderrand. Verder doet het niets; q of ESC sluit het af.
 
 Het kader wordt met gewone ASCII-tekens (`+`, `-`, `|`) getekend, niet met
 `box()`/ACS: de CLI-terminal van de Cardputer kent die grafische tekens en de
-REP-escape niet. Draai met `TERM=cardputer` (eigen terminfo-entry op de
-Cardputer; zie het gps-project in `../gps` voor `cardputer.ti`).
+REP-escape niet. Het programma kiest daarom zelf de terminfo-entry `cardputer`
+(via `newterm()`, met terugval op `$TERM` als die entry ontbreekt) — je hoeft
+dus geen `TERM=...` meer mee te geven:
 
 ```sh
 make
-TERM=cardputer ./huisstijl
+./huisstijl
 ```
 
 Bouwen op de Cardputer zelf (via SSH vanaf de uConsole):
